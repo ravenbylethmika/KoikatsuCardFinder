@@ -6,7 +6,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from concurrent.futures import ProcessPoolExecutor
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE if os.path.exists(os.path.join(HERE, 'kkcard.py')) else os.path.dirname(HERE)); sys.dont_write_bytecode = True
 import kkcard, kkbone as kb, kkmods
-RES = 'com.bepis.sideloader.universalautoresolver'; ABMX = 'KKABMPlugin.ABMData'; UNC = 'com.deathweasel.bepinex.uncensorselector'; FORMAT = 2; VERSION = '0.1.0'
+RES = 'com.bepis.sideloader.universalautoresolver'; ABMX = 'KKABMPlugin.ABMData'; UNC = 'com.deathweasel.bepinex.uncensorselector'; FORMAT = 2; VERSION = '0.2.0'
 FS = '顔全体の横幅 顔上部の前後 顔上部の上下 顔上部の大きさ 顔下部の前後 顔下部の横幅 あご下部の上下 あご下部の奥行き あごの上下 あごの幅 あごの前後 あご先の上下 あご先の前後 あご先の幅 頬骨の幅 頬骨の前後 頬の幅 頬の前後 頬の上下 眉の上下 眉の左右 眉の角度 眉の内側の形 眉の外側の形 上まぶた1 上まぶた2 上まぶた3 下まぶた1 下まぶた2 下まぶた3 目の上下 目の左右 目の前後 目の角度 目の縦幅 目の横幅 目頭の左右 目尻の上下 鼻先の高さ 鼻の上下 鼻筋の高さ 口の上下 口の横幅 口の前後 上唇の形 下唇の形 口角の形 耳の大きさ 耳の角度Y 耳の角度Z 耳上部の形 耳下部の形'.split()
 BS = kb.SL if isinstance(kb.SL, (list, tuple)) else kb.SL.split()
 ITEMS = {'chest1': ('Chest1', range(4, 11), ()), 'chest2': ('Chest2', (), ()), 'nip': ('Nipples', range(11, 14), ()), 'upper': ('UpperBody', [2, 3, *range(14, 26), *range(37, 44)], ()), 'lower': ('LowerBody', range(26, 37), ()), 'tex': ('OverTex1', (), ()),
@@ -62,12 +62,21 @@ def detect():
         except OSError: pass
     return r'C:\illusion\Koikatu' if not check(r'C:\illusion\Koikatu') else ''
 
+DIRS = {'ja': ('作ったカード', '受け取ったカード', '控え'), 'en': ('Created cards', 'Received cards', 'Cache')}
+def syslang():
+    import ctypes
+    return 'ja' if ctypes.windll.kernel32.GetUserDefaultUILanguage() & 0x3ff == 0x11 else 'en'
+
 class App:
     def __init__(s, game, out, index=None):
-        s.out, s.idx = out, index or os.path.join(out, '控え'); s.mk = threading.Lock(); s.up = threading.Lock(); s.C = {}; s.ids = {}; s.names = {}; s.lib = []; s.bad = 0; s.last = ''; s.R = None; s.ready = False; s.text = ''
-        for d in ('作ったカード', '受け取ったカード', '控え'): os.makedirs(os.path.join(out, d), exist_ok=True)
+        s.out = out; s.mk = threading.Lock(); s.up = threading.Lock(); s.C = {}; s.ids = {}; s.names = {}; s.lib = []; s.bad = 0; s.last = ''; s.R = None; s.ready = False; s.text = ''
         try: s.set = json.load(open(os.path.join(out, 'settings.json'), encoding='utf8'))
         except (OSError, ValueError): s.set = {}
+        s.lang = s.set.get('lang') if s.set.get('lang') in DIRS else syslang()
+        # 保存先の名前は最初に作った言語のまま使う（途中で言語を変えても、作ったカードが2か所に分かれない）
+        s.D = [os.path.join(out, d) for d in DIRS[next((k for k in DIRS if os.path.isdir(os.path.join(out, DIRS[k][0]))), s.lang)]]
+        for d in s.D: os.makedirs(d, exist_ok=True)
+        s.idx = index or s.D[2]
         g = game or s.set.get('game') or ''; s.game = '' if check(g) else g
         if not s.game and not game: s.game = detect()
         s.base = os.path.join(s.game, 'UserData', 'chara', 'female')
@@ -96,7 +105,7 @@ class App:
         i = s.ids.setdefault(os.path.normcase(c['p']), 'c%d' % len(s.ids)); c['id'] = i; s.C[i] = c; return c
     def refresh(s):
         """カードの一覧を読み直す。変わっていないカードは控えを使う"""
-        q = os.path.join(s.out, '控え', 'カードの値.json'); old = {}
+        q = os.path.join(s.D[2], 'カードの値.json'); old = {}
         try:
             d = json.load(open(q, encoding='utf8'))
             if d['format'] == FORMAT: old = {c['p']: c for c in d['cards']}
@@ -132,7 +141,7 @@ class App:
         if s.R is None: return g or '標準'
         return (s.R.bodies[g].get('name') or g) if g in s.R.bodies else g + '（今のmodsに無い）' if g else '標準'
     def info(s, c, **k):
-        return {'id': c['id'], 'name': c['name'], 'file': os.path.basename(c['p']), 'path': c['p'], 'dir': c.get('d', '受け取ったカード'), 'head': s.headname(c['head']), 'mesh': s.meshname(c['mesh']), 'h': round(c['h'], 3), 'sun': c['sun'], 'multi': c['multi'], **k}
+        return {'id': c['id'], 'name': c['name'], 'file': os.path.basename(c['p']), 'path': c['p'], 'dir': c.get('d', os.path.basename(s.D[1])), 'head': s.headname(c['head']), 'mesh': s.meshname(c['mesh']), 'h': round(c['h'], 3), 'sun': c['sun'], 'multi': c['multi'], **k}
     def receive(s, name, b):
         if not s.ready: raise ValueError('ゲームの場所を設定してください' if not s.game else 'まだカードを読んでいます。終わってから入れてください')
         name = os.path.basename(name.replace('\\', '/')) or 'card.png'; name = ''.join('_' if ch in '<>:"/\\|?*' or ord(ch) < 32 else ch for ch in name)[-120:]
@@ -140,7 +149,7 @@ class App:
             if c['z'] == len(b) and os.path.exists(c['p']):
                 with open(c['p'], 'rb') as f:
                     if f.read() == b: return s.info(c)
-        p = os.path.join(s.out, '受け取ったカード', hashlib.sha256(b).hexdigest()[:8] + '_' + name)
+        p = os.path.join(s.D[1], hashlib.sha256(b).hexdigest()[:8] + '_' + name)
         if not os.path.exists(p):
             if not b.startswith(b'\x89PNG'): raise ValueError('PNGのカードを入れてください')
             with open(p, 'wb') as f: f.write(b)
@@ -176,22 +185,28 @@ class App:
         r = kkcard.read(a['p'])
         if hidden([r['face'], r['body'], r['hair']]): raise ValueError('このAカードには、書き直すと消える追加データが入っているため中止しました')
         with s.mk:
-            d = os.path.join(s.out, '作ったカード'); st = os.path.splitext(os.path.basename(a['p']))[0]
+            d = s.D[0]; st = os.path.splitext(os.path.basename(a['p']))[0]
             if not a.get('lib') and st[8:9] == '_': st = st[9:]
             n = 1; p = os.path.join(d, st + '+.png')
             while os.path.exists(p): n += 1; p = os.path.join(d, '%s+%d.png' % (st, n))
             r = subprocess.run(['powershell.exe', '-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass', '-File', os.path.join(HERE, 'transfer.ps1'), '-BaseCard', a['p'], '-DonorCard', b['p'], '-OutputCard', p, '-GameRoot', s.game, *sw], capture_output=True, timeout=180, creationflags=0x08000000)
             t = r.stdout.decode('utf8', 'replace').strip()
-            if r.returncode or not os.path.exists(p): raise ValueError(next((l for l in t.split('\n') if l.startswith('エラー')), t or r.stderr.decode('cp932', 'replace'))[:600])
+            if r.returncode or not os.path.exists(p): raise ValueError(next((l for l in t.split('\n') if l.startswith('エラー')), t or r.stderr.decode('oem', 'replace'))[:600])
             s.last = p; c = load(p); return {'path': p, 'log': t, 'card': s.info(s.add(c))}
     def thumb(s, c):
-        q = os.path.join(s.out, '控え', '絵', hashlib.md5(('%s|%s|%s' % (c['p'], c['t'], c['z'])).encode()).hexdigest() + '.jpg')
+        q = os.path.join(s.D[2], '絵', hashlib.md5(('%s|%s|%s' % (c['p'], c['t'], c['z'])).encode()).hexdigest() + '.jpg')
         if not os.path.exists(q):
             from PIL import Image
             os.makedirs(os.path.dirname(q), exist_ok=True); im = Image.open(c['p'], formats=['PNG']).convert('RGB'); im.thumbnail((300, 420)); f = io.BytesIO(); im.save(f, 'JPEG', quality=84); t = q + '.%s.tmp' % threading.get_ident()
             with open(t, 'wb') as o: o.write(f.getvalue())
             os.replace(t, q)
         return open(q, 'rb').read()
+
+def page(lang):
+    b = open(os.path.join(HERE, 'index.html'), encoding='utf8').read()
+    if lang != 'en': return b.encode('utf8')
+    d = json.dumps(json.load(open(os.path.join(HERE, 'en.json'), encoding='utf8')), ensure_ascii=False).replace('<', '\\u003c')
+    return b.replace('<html lang="ja">', '<html lang="en">', 1).replace('/*EN*/null', d, 1).encode('utf8')
 
 def serve(app, port):
     tok = secrets.token_urlsafe(18)
@@ -205,7 +220,7 @@ def serve(app, port):
             u = urllib.parse.urlsplit(s.path); q = urllib.parse.parse_qs(u.query)
             if not s.ok(q): return s.out(b'NG', 'text/plain', 403)
             try:
-                if u.path == '/': return s.out(open(os.path.join(HERE, 'index.html'), 'rb').read(), 'text/html; charset=utf-8')
+                if u.path == '/': return s.out(page(app.lang), 'text/html; charset=utf-8')
                 if u.path == '/img': return s.out(app.thumb(app.C[q['id'][0]]), 'image/jpeg', cache=True)
                 s.out(b'', 'text/plain', 404)
             except (ConnectionError): pass
@@ -218,10 +233,13 @@ def serve(app, port):
                 if u.path == '/up': r = app.receive(q['name'][0], b)
                 else:
                     j = json.loads(b or b'{}')
-                    if u.path == '/state': r = {'ready': app.ready, 'names': app.R is not None, 'text': app.text, 'game': app.game, 'fav': app.fav(), 'version': VERSION, 'n': len(app.lib), 'bad': app.bad, 'folders': sorted({c['d'].split(os.sep)[0] for c in app.lib}), 'out': os.path.join(app.out, '作ったカード')}
+                    if u.path == '/state': r = {'ready': app.ready, 'names': app.R is not None, 'text': app.text, 'game': app.game, 'fav': app.fav(), 'version': VERSION, 'n': len(app.lib), 'bad': app.bad, 'folders': sorted({c['d'].split(os.sep)[0] for c in app.lib}), 'out': app.D[0]}
                     elif u.path == '/refresh':
                         with app.up: r = {'read': app.refresh(), 'n': len(app.lib)}
                     elif u.path == '/game': app.setgame(j['path']); r = {}
+                    elif u.path == '/lang':
+                        if j['lang'] not in DIRS: raise ValueError('言語の指定が正しくありません')
+                        app.save(lang=j['lang']); app.lang = j['lang']; r = {}
                     elif u.path == '/fav': app.save(favorites=[str(x) for x in j['list']]); r = {}
                     elif u.path == '/info': r = app.info(app.C[j['id']])
                     elif u.path == '/search': r = app.search(j)
@@ -231,7 +249,7 @@ def serve(app, port):
                         p = app.C[j['id']]['p']
                         if not os.path.exists(p): raise ValueError('カードが見つかりません。移動したなら「カードを読み直す」を押してください')
                         subprocess.Popen('explorer /select,"%s"' % os.path.normpath(p)); r = {'path': p}
-                    elif u.path == '/open': subprocess.Popen('explorer /select,"%s"' % app.last if app.last and os.path.exists(app.last) else ['explorer', os.path.join(app.out, '作ったカード')]); r = {}
+                    elif u.path == '/open': subprocess.Popen('explorer /select,"%s"' % app.last if app.last and os.path.exists(app.last) else ['explorer', app.D[0]]); r = {}
                     else: return s.out({'error': 'ありません'}, code=404)
                 s.out(r)
             except ConnectionError: pass
@@ -246,7 +264,7 @@ def main():
     a = argparse.ArgumentParser(); a.add_argument('--game', default=''); a.add_argument('--out', default=P('out', os.path.join(os.path.dirname(HERE), 'data'))); a.add_argument('--port', type=int, default=0); a.add_argument('--no-browser', action='store_true'); a = a.parse_args(); sys.stdout.reconfigure(encoding='utf8')
     app = App(a.game, os.path.abspath(a.out), P('index', None)); v, url = serve(app, a.port)
     if app.game: app.start()
-    print('カード検索と移植 %s\nブラウザの画面で使ってください。この黒い画面を閉じると終わります。\n%s' % (VERSION, url), flush=True)
+    print(('Card Finder & Transfer %s\nUse the page in your browser. Close this window to quit.\n%s' if app.lang == 'en' else 'カード検索と移植 %s\nブラウザの画面で使ってください。この黒い画面を閉じると終わります。\n%s') % (VERSION, url), flush=True)
     if not a.no_browser: webbrowser.open(url)
     try: v.serve_forever()
     except KeyboardInterrupt: pass

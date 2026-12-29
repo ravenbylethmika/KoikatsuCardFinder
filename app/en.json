@@ -1,0 +1,391 @@
+{
+"t": {
+"顔全体の横幅": "Face Width",
+"顔上部の前後": "Upper Face Depth",
+"顔上部の上下": "Upper Face Height",
+"顔上部の大きさ": "Upper Face Size",
+"顔下部の前後": "Lower Face Depth",
+"顔下部の横幅": "Lower Face Width",
+"あご下部の上下": "Lower Jaw Vertical Position",
+"あご下部の奥行き": "Lower Jaw Depth",
+"あごの上下": "Jaw Vertical Position",
+"あごの幅": "Jaw Width",
+"あごの前後": "Jaw Depth",
+"あご先の上下": "Chin Vertical Position",
+"あご先の前後": "Chin Depth",
+"あご先の幅": "Chin Width",
+"頬骨の幅": "Cheekbone Width",
+"頬骨の前後": "Cheekbone Depth",
+"頬の幅": "Cheek Width",
+"頬の前後": "Cheek Depth",
+"頬の上下": "Cheek Vertical Position",
+"眉の上下": "Eyebrow Vertical Position",
+"眉の左右": "Eyebrow Spacing",
+"眉の角度": "Eyebrow Angle",
+"眉の内側の形": "Inner Eyebrow Shape",
+"眉の外側の形": "Outer Eyebrow Shape",
+"上まぶた1": "Upper Eyelid Shape 1",
+"上まぶた2": "Upper Eyelid Shape 2",
+"上まぶた3": "Upper Eyelid Shape 3",
+"下まぶた1": "Lower Eyelid Shape 1",
+"下まぶた2": "Lower Eyelid Shape 2",
+"下まぶた3": "Lower Eyelid Shape 3",
+"目の上下": "Eye Vertical Position",
+"目の左右": "Eye Spacing",
+"目の前後": "Eye Depth",
+"目の角度": "Eye Angle",
+"目の縦幅": "Eye Height",
+"目の横幅": "Eye Width",
+"目頭の左右": "Inner Eye Corner Spacing",
+"目尻の上下": "Outer Eye Corner Vertical Position",
+"鼻先の高さ": "Nose Tip Height",
+"鼻の上下": "Nose Vertical Position",
+"鼻筋の高さ": "Nose Bridge Height",
+"口の上下": "Mouth Vertical Position",
+"口の横幅": "Mouth Width",
+"口の前後": "Mouth Depth",
+"上唇の形": "Upper Lip Shape",
+"下唇の形": "Lower Lip Shape",
+"口角の形": "Mouth Corner Shape",
+"耳の大きさ": "Ear Size",
+"耳の角度Y": "Ear Angle Y",
+"耳の角度Z": "Ear Angle Z",
+"耳上部の形": "Upper Ear Shape",
+"耳下部の形": "Lower Ear Shape",
+"身長": "Height",
+"頭": "Head Size",
+"首幅": "Neck Width",
+"首奥": "Neck Depth",
+"胸サイズ": "Breast Size",
+"胸上下": "Breast Vertical Position",
+"胸左右開き": "Breast Spread",
+"胸左右": "Breast Horizontal Position",
+"胸角度": "Breast Angle",
+"胸尖り": "Breast Pointiness",
+"胸形状": "Breast Shape",
+"乳輪": "Areola",
+"乳首太さ": "Nipple Thickness",
+"乳首立ち": "Nipple Protrusion",
+"肩まわり幅": "Shoulder Area Width",
+"肩まわり奥": "Shoulder Area Depth",
+"胴上幅": "Upper Torso Width",
+"胴上奥": "Upper Torso Depth",
+"胴下幅": "Lower Torso Width",
+"胴下奥": "Lower Torso Depth",
+"ウエスト位置": "Waist Position",
+"おなか": "Belly",
+"腰上幅": "Upper Hip Width",
+"腰上奥": "Upper Hip Depth",
+"腰下幅": "Lower Hip Width",
+"腰下奥": "Lower Hip Depth",
+"尻": "Butt",
+"尻角度": "Butt Angle",
+"もも上幅": "Upper Thigh Width",
+"もも上奥": "Upper Thigh Depth",
+"もも下幅": "Lower Thigh Width",
+"もも下奥": "Lower Thigh Depth",
+"ひざ下幅": "Below-Knee Width",
+"ひざ下奥": "Below-Knee Depth",
+"ふくらはぎ": "Calf",
+"足首幅": "Ankle Width",
+"足首奥": "Ankle Depth",
+"肩幅": "Shoulder Width",
+"肩奥": "Shoulder Depth",
+"上腕幅": "Upper Arm Width",
+"上腕奥": "Upper Arm Depth",
+"ひじ幅": "Elbow Width",
+"ひじ奥": "Elbow Depth",
+"前腕": "Forearm",
+"カード検索と移植": "Card Finder & Transfer",
+"ゲームの場所を教えてください": "Where is the game installed?",
+"Koikatu.exe のあるフォルダです。エクスプローラーの上の欄から場所をコピーして、貼り付けてください。": "This is the folder that contains Koikatu.exe. Copy the path from the File Explorer address bar and paste it here.",
+"A 元にするカード": "A: Base card",
+"B 数値をもらうカード": "B: Card to copy from",
+"BからAへ写す項目": "Values to copy from B to A",
+"カードを作成": "Create card",
+"AとBを入れ替え": "Swap A and B",
+"できた場所を開く": "Open output folder",
+"AとBの数値の違い": "Differences between A and B",
+"Aに近い順": "Closest to A",
+"探すフォルダ": "Folder to search",
+"カードを読み直す": "Reload cards",
+"設定": "Settings",
+"ゲームの場所": "Game folder",
+"お気に入りのフォルダ": "Favorite folders",
+"選んでおくと、「お気に入りのフォルダ」だけから探せるようになります。無くても使えます。": "Folders you tick here can be searched on their own with \"Favorite folders\". This is optional.",
+"輪郭": "Face outline",
+"顔全体": "Whole face",
+"骨格": "Proportions",
+"体つき": "Body shape",
+"頭の形（MOD）が同じカードだけを、顔・あご・頬の数値で比べます。数字は目安で、小さいほど近いです。": "Compares face, jaw and cheek values among cards that use the same head mod. The number is a rough guide: lower means closer.",
+"頭の形（MOD）が同じカードだけを、輪郭・眉・目・鼻・口・耳の数値で比べます。まつげや瞳の種類は見ていません。": "Compares outline, eyebrow, eye, nose, mouth and ear values among cards that use the same head mod. Eyelash and iris types are not compared.",
+"脚・腕・足・肩・腰の長さの比で比べます。数字は、一番違うところの差です。身長は含めず、別に出します。": "Compares the length ratios of legs, arms, feet, shoulders and hips. The number is the largest single difference. Height is not included and is shown separately.",
+"胸・腰・もも・腕などの太さや形の数値で比べます。身長と頭の大きさは含めません。体のメッシュが違うと、同じ数値でも見た目が変わることがあります。": "Compares size and shape values such as chest, hips, thighs and arms. Height and head size are not included. With a different body mesh, the same values can look different.",
+"顔": "Face",
+"眉・目の形と位置": "Eyebrows & eyes (shape, position)",
+"鼻・口の形と位置": "Nose & mouth (shape, position)",
+"耳": "Ears",
+"頭の大きさ": "Head size",
+"胸": "Chest",
+"胸1（標準の形）": "Chest 1 (standard sliders)",
+"胸2（ABMX）": "Chest 2 (ABMX)",
+"乳首": "Nipples",
+"上半身": "Upper body",
+"上半身・腕": "Torso & arms",
+"指": "Fingers",
+"下半身": "Lower body",
+"腰の付け根の骨": "Hip base bone",
+"全体": "Overall",
+"体の重ね貼り画像（OverTex1）": "Body overlay texture (OverTex1)",
+"（全部）": " (all)",
+"画像のフォルダ": "Show in folder",
+"ツールにつながりません。黒い画面が閉じていないか確かめてください": "Cannot reach the tool. Check that the black console window is still open.",
+"失敗しました": "Something went wrong",
+"身長の倍率 {0}": "Height scale {0}",
+"頭の形: {0}": "Head: {0}",
+"体のメッシュ: {0}": "Body mesh: {0}",
+"メッシュ: {0}": "Mesh: {0}",
+"同じ": "same as A",
+"サンシャイン用のカード": "Koikatsu Sunshine card",
+"衣装ごとに骨の調整が違います（比べたのは1着目）": "Bone settings differ per outfit (only the first outfit is compared)",
+"ここへカードをドロップ（クリックでも選べます）": "Drop a card here (or click to choose)",
+"下の一覧から選ぶか、ここへドロップ": "Pick one from the list below, or drop a card here",
+"カードを読んでいます…": "Reading the card…",
+"カードを読んでいます": "Reading cards",
+"サンシャイン用のカードはAに使えません（Bには使えます）。": "Koikatsu Sunshine cards cannot be used as A (they can be used as B).",
+"AとBは頭の形（MOD）が違います。顔の数値を写しても、Bと同じ形にはなりません。": "A and B use different head mods. Copying face values will not give the same face as B.",
+"AとBは体のメッシュが違います。見た目がBと変わることがあります。": "A and B use different body meshes. The result may look different from B.",
+"項目": "Item",
+"数値の名前": "Slider",
+"スライダーの数値は同じです": "All slider values are the same",
+"スライダーの値（0〜100が標準の範囲）です。骨の調整（ABMX）は表に出していませんが、写すときは一緒に写します。太字は、選んだ項目です。": "These are slider values (0–100 is the standard range). Bone settings (ABMX) are not listed here, but they are copied too. Selected items are in bold.",
+"AとBを選ぶと出ます。": "Choose A and B to see this.",
+"Aにカードを入れると、近いカードが並びます": "Add a card to A to see similar cards",
+"探しています…": "Searching…",
+"{0}枚と比べました（近い順に{1}件）": "Compared with {0} cards (closest {1} shown)",
+"Bにする": "Use as B",
+"差 {0}": "Diff {0}",
+"（フォルダの外）": "(not in a folder)",
+"同じ数値がほか{0}枚": "{0} more with the same values",
+"このカードに近い順": "Find similar to this",
+"作って、中身を確かめています…": "Creating the card and checking its contents…",
+"できました。中身の確認も通っています。": "Done. The new card passed all content checks.",
+"絵はAのままで、中の数値だけが変わっています。": "The card picture is still A's. Only the values inside have changed.",
+"Bには{0}の調整もあります。写すなら、その項目にもチェックを入れてください。": "B also has custom settings for {0}. Tick that item too if you want to copy it.",
+"「指」": "\"Fingers\"",
+"「腰の付け根の骨」": "\"Hip base bone\"",
+"と": " and ",
+"Bには、このツールで写せない骨の調整があります: {0}": "B has bone settings that this tool cannot copy: {0}",
+"この場所を使う": "Use this folder",
+"すべてのフォルダ": "All folders",
+"フォルダがありません": "No folders found",
+"カードを読み直しています…": "Reloading cards…",
+"{0}枚あります。新しく読んだファイルは{1}個です。": "{0} cards found. {1} files were newly read.",
+"受け付けられません": "Request refused",
+"ありません": "Not found",
+"カードの情報が古くなっています。もう一度カードを入れてください": "The card information is out of date. Please add the card again.",
+"フォルダが見つかりません": "Folder not found",
+"Koikatu.exe のあるフォルダを指定してください（コイカツサンシャインとSteam版には対応していません）": "Choose the folder that contains Koikatu.exe (Koikatsu Sunshine and the Steam version are not supported)",
+"UserData\\chara\\female がありません": "UserData\\chara\\female was not found",
+"読み込みが終わってから変えてください": "Please wait until loading has finished before changing this",
+"MODの名前を読んでいます": "Reading mod names",
+"ゲームの場所を設定してください": "Please set the game folder first",
+"まだカードを読んでいます。終わってから入れてください": "Cards are still being read. Please try again when it has finished",
+"PNGのカードを入れてください": "Please use a PNG card",
+"比べ方が正しくありません": "Invalid comparison type",
+"写す項目を選んでください": "Please choose what to copy",
+"AとBが同じカードです": "A and B are the same card",
+"サンシャイン用のカードはAに使えません（Bには使えます）。コイカツ本体の読み込みで確認できないためです": "Koikatsu Sunshine cards cannot be used as A (they can be used as B), because the result cannot be checked with Koikatsu itself",
+"このAカードには、書き直すと消える追加データが入っているため中止しました": "Stopped: card A contains extra data that would be lost when the card is rewritten",
+"カードが見つかりません。移動したなら「カードを読み直す」を押してください": "Card not found. If you moved it, press \"Reload cards\"",
+"言語の指定が正しくありません": "Invalid language"
+},
+"x": [
+[
+"^カードを読めませんでした: ",
+"Could not read the cards: "
+],
+[
+"^カードを読んでいます (\\d+ / \\d+)$",
+"Reading cards $1"
+],
+[
+"カードとして読めません: ",
+"Not a readable card: "
+],
+[
+"キャラのデータが入っていないPNG",
+"this PNG contains no character data"
+],
+[
+"キャラカードではない: ",
+"not a character card: "
+],
+[
+"LZ4の展開後の長さが合わない",
+"compressed data has the wrong length"
+],
+[
+"MessagePackとして読めない",
+"unreadable data"
+],
+[
+"PNGではない",
+"not a PNG file"
+],
+[
+"^エラー: ",
+"Error: "
+],
+[
+"検証失敗: ",
+"The new card failed its check and was not saved: "
+],
+[
+"このツールは Windows PowerShell 5\\.1 \\(powershell\\.exe\\) で実行してください。",
+"Please run this with Windows PowerShell 5.1 (powershell.exe)."
+],
+[
+"出力先を指定してください。",
+"No output file was given."
+],
+[
+"写す項目を選んでください。",
+"Please choose what to copy."
+],
+[
+"必要なファイルが見つかりません: (.*?)（ゲーム本体と、ExtensibleSaveFormat・KKAPI・KKABMX・MaterialEditor が必要です）",
+"Required file not found: $1 (the game, ExtensibleSaveFormat, KKAPI, KKABMX and MaterialEditor are required)"
+],
+[
+"汎用メソッドが見つかりません: ",
+"Method not found: "
+],
+[
+"PNGが短すぎます。",
+"The PNG is too short."
+],
+[
+"PNG署名が一致しません。",
+"This is not a valid PNG."
+],
+[
+"PNGのIENDチャンクが見つかりません。",
+"The PNG has no end marker (IEND)."
+],
+[
+"カードのデータ長がファイル末尾を超えています。",
+"The card data is longer than the file."
+],
+[
+"カスタム本体ブロックが見つかりません: ",
+"Custom data block not found: "
+],
+[
+"未対応のABMXカード保存バージョンです: ",
+"Unsupported ABMX data version: "
+],
+[
+"Aカード用のMaterialEditor保存領域を準備できませんでした。",
+"Could not prepare MaterialEditor data for card A."
+],
+[
+"BカードのOverTex1テクスチャIDが見つかりません: ",
+"OverTex1 texture ID not found in card B: "
+],
+[
+"保存対象ブロックがありません: ",
+"Data block to save is missing: "
+],
+[
+"Aカード内の拡張保存ブロックが見つかりません。",
+"Card A has no extended data block."
+],
+[
+"原本保護のため、出力先にAカードまたはBカード自身は指定できません。",
+"To protect the originals, the output cannot be card A or card B itself."
+],
+[
+"出力先が既に存在します。上書きする場合だけ -Force を付けてください: ",
+"The output file already exists: "
+],
+[
+"ゲーム本体のChaFile\\.LoadFileで出力カードを再読込できません。",
+"the game's own loader could not read it."
+],
+[
+"出力の対象ABMX骨一覧がBと一致しません。",
+"the copied ABMX bones do not match B."
+],
+[
+"出力の対象ABMX値がBと一致しません。",
+"the copied ABMX values do not match B."
+],
+[
+"対象外のABMX値がAから変化しました。",
+"ABMX values that were not selected have changed."
+],
+[
+"Material OverTex1がBと一致しません。",
+"OverTex1 does not match B."
+],
+[
+"OverTex1以外のMaterialテクスチャ設定がAから変化しました。",
+"texture settings other than OverTex1 have changed."
+],
+[
+"AのMaterialテクスチャ辞書が変化しました: ",
+"A's texture data has changed: "
+],
+[
+"OverTex1以外のMaterialEditorデータが変化しました: ",
+"MaterialEditor data other than OverTex1 has changed: "
+],
+[
+"Aの拡張保存データが消えました: ",
+"extended data from A is missing: "
+],
+[
+"意図しない拡張保存データが増えました: ",
+"unexpected extended data was added: "
+],
+[
+"KKABMX以外の拡張保存データがAから変化しました: ",
+"extended data other than KKABMX has changed: "
+],
+[
+"選んだ項目以外のCustom値がAから変化しました。",
+"values that were not selected have changed."
+],
+[
+"対象外ブロックが変化しました: ",
+"a data block that was not selected has changed: "
+],
+[
+"元のカードのハッシュが変化しました。",
+"an original card changed during the process."
+],
+[
+"同じ名前のカードができていたため中止しました: ",
+"Stopped because a card with the same name already exists: "
+],
+[
+"(\\S+) がBと一致しません。",
+"$1 does not match B."
+]
+],
+"n": [
+[
+"^ゲーム標準 番号",
+"Game default #"
+],
+[
+"（今のmodsに無い）$",
+" (not in your mods folder)"
+],
+[
+"^標準$",
+"Default"
+]
+]
+}

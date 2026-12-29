@@ -214,16 +214,16 @@ function Get-AbmxModifiers {
 function Get-MaterialEditorData {
     param($ExtendedDictionary)
     $key = 'com.deathweasel.bepinex.materialeditor'
-    if (-not $ExtendedDictionary.ContainsKey($key)) {
-        return [pscustomobject]@{ Key = $key; PluginData = $null; TextureProperties = @(); Textures = $null }
-    }
-    $entry = $ExtendedDictionary[$key]
     $propertyListType = [System.Collections.Generic.List[KK_Plugins.MaterialEditor.MaterialEditorCharaController+MaterialTextureProperty]]
     $textureDictionaryType = [System.Collections.Generic.Dictionary[int,byte[]]]
+    if (-not $ExtendedDictionary.ContainsKey($key)) {
+        return [pscustomobject]@{ Key = $key; PluginData = $null; TextureProperties = [Activator]::CreateInstance($propertyListType); Textures = [Activator]::CreateInstance($textureDictionaryType) }
+    }
+    $entry = $ExtendedDictionary[$key]
     $properties = if ($entry.data.ContainsKey('MaterialTexturePropertyList') -and $entry.data['MaterialTexturePropertyList']) {
         Invoke-GenericStatic ([MessagePack.MessagePackSerializer]) 'Deserialize' $propertyListType ([byte[]]$entry.data['MaterialTexturePropertyList']) ([byte[]])
     } else {
-        [Activator]::CreateInstance($propertyListType)
+        , [Activator]::CreateInstance($propertyListType)   # 先頭のカンマが無いと、空の一覧は消えてしまう
     }
     $textures = if ($entry.data.ContainsKey('TextureDictionary') -and $entry.data['TextureDictionary']) {
         Invoke-GenericStatic ([MessagePack.MessagePackSerializer]) 'Deserialize' $textureDictionaryType ([byte[]]$entry.data['TextureDictionary']) ([byte[]])
